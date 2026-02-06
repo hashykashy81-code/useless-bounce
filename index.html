@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Useless</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars */
+            background-color: #1a1a1a; /* Dark background to make colors pop */
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #bouncer {
+            position: absolute;
+            font-size: 4rem;
+            font-weight: bold;
+            user-select: none; /* Prevents highlighting the text */
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bouncer">USELESS</div>
+
+    <script>
+        const element = document.getElementById('bouncer');
+        
+        // Initial position and velocity
+        let x = 50;
+        let y = 50;
+        let speedX = 4; // Horizontal speed
+        let speedY = 4; // Vertical speed
+
+        // Function to generate a random bright color
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        // 1. THE COLOR CHANGER
+        // Runs every 0.1 seconds (100 milliseconds)
+        setInterval(() => {
+            element.style.color = getRandomColor();
+        }, 100);
+
+        // 2. THE PHYSICS ENGINE
+        // Runs as fast as the screen can refresh (usually 60fps)
+        function animate() {
+            // Get current window dimensions
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // Get current element dimensions
+            const elWidth = element.offsetWidth;
+            const elHeight = element.offsetHeight;
+
+            // Update position
+            x += speedX;
+            y += speedY;
+
+            // Check for collision with Right or Left walls
+            if (x + elWidth >= windowWidth || x <= 0) {
+                speedX = -speedX; // Reverse direction
+            }
+
+            // Check for collision with Bottom or Top walls
+            if (y + elHeight >= windowHeight || y <= 0) {
+                speedY = -speedY; // Reverse direction
+            }
+
+            // Apply new position
+            element.style.left = x + 'px';
+            element.style.top = y + 'px';
+
+            // Loop the animation
+            requestAnimationFrame(animate);
+        }
+
+        // Start the animation
+        animate();
+    </script>
+</body>
+</html>
